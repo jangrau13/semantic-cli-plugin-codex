@@ -1,0 +1,8 @@
+# codemode as an MCP server for Codex: what install.sh adds to ~/.codex/config.toml, for adding it by hand.
+# Replace RDF_CODEMODE with the rdf-codemode checkout. A configuration path may follow the server in args; it is used
+# only where the project has no .page/agent.ttl.
+
+[mcp_servers.codemode]
+command = "node"
+args = ["RDF_CODEMODE/codemode-mcp/dist/server.js"]
+tool_timeout_sec = 3600
