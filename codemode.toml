@@ -1,8 +1,17 @@
 # codemode as an MCP server for Codex: what install.sh adds to ~/.codex/config.toml, for adding it by hand.
-# Replace RDF_CODEMODE with the rdf-codemode checkout. A configuration path may follow the server in args; it is used
-# only where the project has no .page/agent.ttl.
+# Replace RDF_CODEMODE with the rdf-codemode checkout and CODEX_HOME with Codex's folder (~/.codex, written out). A
+# configuration path may follow the server in args; it is used only where the project has no .page/agent.ttl.
+# The server logs each script it runs (CODEMODE_SCRIPTS), and the hook shows it in Codex after each codemode call.
 
 [mcp_servers.codemode]
 command = "node"
 args = ["RDF_CODEMODE/codemode-mcp/dist/server.js"]
 tool_timeout_sec = 3600
+env = { CODEMODE_SCRIPTS = "CODEX_HOME/codemode-scripts.jsonl", CODEMODE_WEB = "8095" }
+
+[[hooks.PostToolUse]]
+matcher = "^mcp__codemode__codemode$"
+
+[[hooks.PostToolUse.hooks]]
+type = "command"
+command = "node 'RDF_CODEMODE/codemode-mcp/dist/scripts.js' hook 'CODEX_HOME/codemode-scripts.jsonl'"
